@@ -1,0 +1,61 @@
+﻿<view class="page">
+  <view class="preview-header card">
+    <view class="preview-title">{{quiz.name}}</view>
+    <view class="preview-meta">
+      <text class="meta-item">{{quiz.questionCount}} 道题目</text>
+      <text class="meta-item">{{quiz.createTime}}</text>
+    </view>
+    <view class="preview-types">
+      <text class="type-tag" wx:for="{{quiz.typeStats}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+  <view class="preview-stats card">
+    <view class="stats-grid">
+      <view class="stats-item">
+        <view class="stats-num">{{quiz.questionCount}}</view>
+        <view class="stats-label">总题数</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num">{{progress}}%</view>
+        <view class="stats-label">学习进度</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num">{{wrongCount}}</view>
+        <view class="stats-label">错题数</view>
+      </view>
+    </view>
+  </view>
+  <view class="preview-actions">
+    <view class="action-card" bindtap="startPractice" data-mode="random">
+      <view class="action-icon">🎯</view>
+      <view class="action-name">随机练习</view>
+      <view class="action-desc">打乱顺序查漏补缺</view>
+    </view>
+    <view class="action-card" bindtap="startPractice" data-mode="sequence">
+      <view class="action-icon">📖</view>
+      <view class="action-name">顺序练习</view>
+      <view class="action-desc">逐题推进系统学习</view>
+    </view>
+    <view class="action-card" bindtap="goWrong">
+      <view class="action-icon">📝</view>
+      <view class="action-name">错题集</view>
+      <view class="action-desc">{{wrongCount}}题待复习</view>
+    </view>
+    <view class="action-card" bindtap="goExam">
+      <view class="action-icon">📋</view>
+      <view class="action-name">模拟试卷</view>
+      <view class="action-desc">限时模考检测水平</view>
+    </view>
+  </view>
+  <view class="share-section card" wx:if="{{!isVip}}">
+    <view class="share-tip">👑 开通VIP即可复制链接、分享题库给他人</view>
+    <button class="btn-vip" bindtap="goPay">立即开通</button>
+  </view>
+  <view class="share-section card" wx:if="{{isVip && quiz.shareUrl}}">
+    <view class="share-url">
+      <text class="share-label">分享链接</text>
+      <text class="share-link" selectable>{{quiz.shareUrl}}</text>
+    </view>
+    <button class="btn-copy" bindtap="copyLink">复制链接</button>
+  </view>
+</view>

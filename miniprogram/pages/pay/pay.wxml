@@ -1,0 +1,52 @@
+﻿<view class="page">
+  <view class="pay-hero">
+    <view class="pay-icon">👑</view>
+    <view class="pay-title">开通VIP会员</view>
+    <view class="pay-sub">解锁全部高级功能</view>
+  </view>
+  <view class="pay-features card">
+    <view class="feature-row">
+      <text class="feature-check">✓</text>
+      <text>复制题库分享链接</text>
+    </view>
+    <view class="feature-row">
+      <text class="feature-check">✓</text>
+      <text>下载HTML题库文件</text>
+    </view>
+    <view class="feature-row">
+      <text class="feature-check">✓</text>
+      <text>无限次生成题库</text>
+    </view>
+    <view class="feature-row">
+      <text class="feature-check">✓</text>
+      <text>优先AI处理速度</text>
+    </view>
+    <view class="feature-row">
+      <text class="feature-check">✓</text>
+      <text>无水印题库输出</text>
+    </view>
+  </view>
+  <view class="pay-plans">
+    <view class="plan-card {{selectedPlan === 'month' ? 'selected' : ''}}" bindtap="selectPlan" data-plan="month">
+      <view class="plan-name">月度会员</view>
+      <view class="plan-price">¥19.9<text class="plan-unit">/月</text></view>
+      <view class="plan-desc">适合短期备考</view>
+    </view>
+    <view class="plan-card {{selectedPlan === 'quarter' ? 'selected' : ''}}" bindtap="selectPlan" data-plan="quarter">
+      <view class="plan-name">季度会员</view>
+      <view class="plan-price">¥39.9<text class="plan-unit">/季</text></view>
+      <view class="plan-desc">热门选择 · 省33%</view>
+      <view class="plan-badge">推荐</view>
+    </view>
+    <view class="plan-card {{selectedPlan === 'year' ? 'selected' : ''}}" bindtap="selectPlan" data-plan="year">
+      <view class="plan-name">年度会员</view>
+      <view class="plan-price">¥99.9<text class="plan-unit">/年</text></view>
+      <view class="plan-desc">最划算 · 省58%</view>
+    </view>
+  </view>
+  <button class="btn-pay" bindtap="doPay">微信支付 ¥{{price}}</button>
+  <view class="pay-tips">
+    <text>支付即同意《用户协议》和《隐私政策》</text>
+    <text>支持随时取消自动续费</text>
+  </view>
+</view>

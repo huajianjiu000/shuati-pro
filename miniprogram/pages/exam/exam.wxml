@@ -1,0 +1,33 @@
+﻿<view class="page">
+  <view class="exam-header">
+    <view class="exam-title">模拟试卷</view>
+    <view class="exam-timer" wx:if="{{examStarted}}">⏱ {{timeLeft}}</view>
+  </view>
+  <view class="exam-setup card" wx:if="{{!examStarted}}">
+    <view class="setup-row">
+      <text class="setup-label">题目数量</text>
+      <picker range="{{countOptions}}" value="{{countIndex}}" bindchange="onCountChange">
+        <view class="setup-value">{{countOptions[countIndex]}} 题</view>
+      </picker>
+    </view>
+    <view class="setup-row">
+      <text class="setup-label">考试时间</text>
+      <picker range="{{timeOptions}}" value="{{timeIndex}}" bindchange="onTimeChange">
+        <view class="setup-value">{{timeOptions[timeIndex]}} 分钟</view>
+      </picker>
+    </view>
+    <button class="btn-primary btn-start" bindtap="startExam">开始考试</button>
+  </view>
+  <view class="exam-body" wx:if="{{examStarted}}">
+    <view class="question-list">
+      <view class="exam-question card" wx:for="{{examQuestions}}" wx:key="id">
+        <question-card question="{{item}}" selected="{{answers[item.id]}}" bind:select="onAnswer" data-id="{{item.id}}" />
+      </view>
+    </view>
+    <button class="btn-primary btn-submit" bindtap="submitExam">交卷</button>
+  </view>
+  <view class="empty-state" wx:if="{{!examStarted && !quizId}}">
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">请先从首页选择一个题库</view>
+  </view>
+</view>

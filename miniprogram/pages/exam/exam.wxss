@@ -1,0 +1,14 @@
+﻿.page { padding-bottom: 80rpx; }
+.exam-header { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 32rpx; background: #fff; border-bottom: 1rpx solid #eee; }
+.exam-title { font-size: 30rpx; font-weight: 600; }
+.exam-timer { font-size: 28rpx; color: #f44336; font-weight: 600; }
+.exam-setup { margin: 32rpx 24rpx; }
+.setup-row { display: flex; justify-content: space-between; align-items: center; padding: 24rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.setup-label { font-size: 28rpx; color: #333; }
+.setup-value { font-size: 28rpx; color: #1a73e8; }
+.btn-start { margin-top: 32rpx; width: 100%; }
+.btn-submit { margin: 32rpx 24rpx; width: calc(100% - 48rpx); }
+.exam-question { margin: 0 24rpx 24rpx; }
+.empty-state { text-align: center; padding: 120rpx 32rpx; }
+.empty-icon { font-size: 80rpx; }
+.empty-text { font-size: 28rpx; color: #999; margin-top: 20rpx; }

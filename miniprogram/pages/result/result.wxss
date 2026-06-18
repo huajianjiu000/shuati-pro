@@ -1,0 +1,21 @@
+﻿.page { text-align: center; }
+.result-hero { padding: 60rpx 0 40rpx; }
+.result-circle { width: 200rpx; height: 200rpx; border-radius: 50%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 8rpx solid; }
+.result-circle.pass { border-color: #4caf50; color: #4caf50; }
+.result-circle.fail { border-color: #f44336; color: #f44336; }
+.result-score { font-size: 64rpx; font-weight: 700; line-height: 1; }
+.result-unit { font-size: 26rpx; }
+.result-label { font-size: 32rpx; margin-top: 24rpx; font-weight: 600; }
+.result-stats { margin: 0 24rpx 40rpx; }
+.stat-row { display: flex; justify-content: space-between; padding: 18rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.stat-row:last-child { border-bottom: none; }
+.stat-label { font-size: 28rpx; color: #666; }
+.stat-value { font-size: 28rpx; font-weight: 600; }
+.stat-correct { color: #4caf50; }
+.stat-wrong { color: #f44336; }
+.result-actions { display: flex; flex-direction: column; gap: 16rpx; padding: 0 24rpx; }
+.btn-action { padding: 24rpx 0; border-radius: 12rpx; font-size: 28rpx; text-align: center; border: none; }
+.btn-retry { background: #1a73e8; color: #fff; }
+.btn-review { background: #ff9800; color: #fff; }
+.btn-back { background: #f0f0f0; color: #666; }
+.btn-action::after { border: none; }

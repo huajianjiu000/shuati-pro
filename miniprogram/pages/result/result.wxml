@@ -1,0 +1,28 @@
+﻿<view class="page">
+  <view class="result-hero">
+    <view class="result-circle {{rate >= 60 ? 'pass' : 'fail'}}">
+      <view class="result-score">{{rate}}</view>
+      <view class="result-unit">分</view>
+    </view>
+    <view class="result-label">{{rate >= 60 ? '恭喜通过!' : '继续加油!'}}</view>
+  </view>
+  <view class="result-stats card">
+    <view class="stat-row">
+      <text class="stat-label">正确</text>
+      <text class="stat-value stat-correct">{{correct}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat-label">错误</text>
+      <text class="stat-value stat-wrong">{{total - correct}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat-label">总计</text>
+      <text class="stat-value">{{total}}</text>
+    </view>
+  </view>
+  <view class="result-actions">
+    <button class="btn-action btn-retry" bindtap="retry">重新练习</button>
+    <button class="btn-action btn-review" bindtap="reviewWrong">查看错题</button>
+    <button class="btn-action btn-back" bindtap="goHome">返回首页</button>
+  </view>
+</view>

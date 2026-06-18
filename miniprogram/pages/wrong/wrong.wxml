@@ -1,0 +1,22 @@
+﻿<view class="page">
+  <view class="header-bar">
+    <view class="header-title">错题集</view>
+    <view class="header-count" wx:if="{{wrongList.length > 0}}">共 {{wrongList.length}} 题</view>
+  </view>
+  <view class="question-area" wx:if="{{currentQuestion}}">
+    <question-card question="{{currentQuestion}}" showAnswer="{{true}}" selected="{{selectedAnswer}}" bind:select="onSelect" />
+    <view class="wrong-note">
+      <view class="note-title">📌 错题解析</view>
+      <view class="note-content">{{currentQuestion.explanation || '暂无解析'}}</view>
+    </view>
+  </view>
+  <view class="action-bar" wx:if="{{currentQuestion}}">
+    <button class="btn-action" bindtap="prevQuestion" wx:if="{{currentIndex > 0}}">上一题</button>
+    <button class="btn-action btn-mastered" bindtap="markMastered">已掌握</button>
+    <button class="btn-action" bindtap="nextQuestion" wx:if="{{currentIndex < wrongList.length - 1}}">下一题</button>
+  </view>
+  <view class="empty-state" wx:if="{{wrongList.length === 0}}">
+    <view class="empty-icon">🎉</view>
+    <view class="empty-text">还没有错题，继续保持！</view>
+  </view>
+</view>

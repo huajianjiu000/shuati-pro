@@ -1,0 +1,82 @@
+﻿<!-- pages/index/index.wxml - 首页 -->
+<view class="page">
+  <!-- 顶部区域 -->
+  <view class="header">
+    <view class="header-title">刷题Pro</view>
+    <view class="header-sub">上传资料 · 一键生成题库</view>
+  </view>
+
+  <!-- 上传区域 -->
+  <view class="upload-section card">
+    <view class="upload-title">📄 上传资料生成题库</view>
+    <view class="upload-desc">支持 Word / PDF / TXT / 图片，AI自动拆解知识点生成题目</view>
+    <button class="btn-upload" bindtap="handleUpload">
+      <text class="upload-icon">+</text>
+      <text>选择文件上传</text>
+    </button>
+    <view class="upload-tips">
+      <text>支持格式：.txt .docx .pdf .png .jpg</text>
+      <text>文件大小不超过 10MB</text>
+    </view>
+  </view>
+
+  <!-- 最近题库 -->
+  <view class="quiz-list-section" wx:if="{{quizList.length > 0}}">
+    <view class="section-title">最近题库</view>
+    <view class="quiz-item card" wx:for="{{quizList}}" wx:key="id" bindtap="openQuiz" data-id="{{item.id}}">
+      <view class="quiz-info">
+        <view class="quiz-name">{{item.name}}</view>
+        <view class="quiz-meta">
+          <text>{{item.questionCount}}题</text>
+          <text class="separator">|</text>
+          <text>{{item.createTime}}</text>
+        </view>
+        <view class="quiz-status">
+          <text class="tag {{item.free ? 'tag-free' : 'tag-vip'}}">{{item.free ? '免费' : 'VIP'}}</text>
+          <text class="tag tag-progress">进度 {{item.progress || 0}}%</text>
+        </view>
+      </view>
+      <view class="quiz-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{quizList.length === 0}}">
+    <view class="empty-icon">📚</view>
+    <view class="empty-text">还没有题库，上传一份资料试试吧</view>
+    <view class="empty-sub">支持文字资料和标准题库格式</view>
+  </view>
+
+  <!-- 功能介绍 -->
+  <view class="feature-section">
+    <view class="section-title">功能特色</view>
+    <view class="feature-grid">
+      <view class="feature-item">
+        <view class="feature-icon">🎯</view>
+        <view class="feature-name">随机练习</view>
+        <view class="feature-desc">打乱顺序，查漏补缺</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">📖</view>
+        <view class="feature-name">顺序练习</view>
+        <view class="feature-desc">逐题推进，系统学习</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">📝</view>
+        <view class="feature-name">错题集</view>
+        <view class="feature-desc">自动收录，反复巩固</view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">📋</view>
+        <view class="feature-name">模拟试卷</view>
+        <view class="feature-desc">限时模考，检测水平</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部VIP入口 -->
+  <view class="vip-banner" bindtap="goVip" wx:if="{{!isVip}}">
+    <view class="vip-text">👑 开通VIP · 解锁链接分享和下载</view>
+    <view class="vip-arrow">›</view>
+  </view>
+</view>

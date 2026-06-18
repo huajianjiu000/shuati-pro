@@ -1,0 +1,50 @@
+﻿{
+  "pages": [
+    "pages/index/index",
+    "pages/practice/practice",
+    "pages/wrong/wrong",
+    "pages/exam/exam",
+    "pages/result/result",
+    "pages/pay/pay",
+    "pages/preview/preview"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a73e8",
+    "navigationBarTitleText": "刷题Pro",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8"
+  },
+  "tabBar": {
+    "color": "#8e8e93",
+    "selectedColor": "#1a73e8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/practice/practice",
+        "text": "刷题",
+        "iconPath": "images/tab-practice.png",
+        "selectedIconPath": "images/tab-practice-active.png"
+      },
+      {
+        "pagePath": "pages/wrong/wrong",
+        "text": "错题",
+        "iconPath": "images/tab-wrong.png",
+        "selectedIconPath": "images/tab-wrong-active.png"
+      },
+      {
+        "pagePath": "pages/exam/exam",
+        "text": "模考",
+        "iconPath": "images/tab-exam.png",
+        "selectedIconPath": "images/tab-exam-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

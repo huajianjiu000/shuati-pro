@@ -1,0 +1,27 @@
+﻿/* app.wxss */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  color: #333;
+  background: #f5f6f8;
+  line-height: 1.6;
+}
+.container { padding: 0 32rpx; }
+.btn-primary {
+  background: #1a73e8;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  border: none;
+}
+.btn-primary:active { opacity: 0.85; }
+.btn-primary::after { border: none; }
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.04);
+}

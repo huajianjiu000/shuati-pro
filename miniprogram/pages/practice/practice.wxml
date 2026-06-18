@@ -1,0 +1,22 @@
+﻿<view class="page">
+  <view class="mode-bar">
+    <view class="mode-item {{mode === 'random' ? 'active' : ''}}" bindtap="switchMode" data-mode="random">随机练习</view>
+    <view class="mode-item {{mode === 'sequence' ? 'active' : ''}}" bindtap="switchMode" data-mode="sequence">顺序练习</view>
+  </view>
+  <view class="progress-bar">
+    <view class="progress-inner" style="width: {{progress}}%"></view>
+    <text class="progress-text">{{currentIndex + 1}} / {{questions.length}}</text>
+  </view>
+  <view class="question-area" wx:if="{{currentQuestion}}">
+    <question-card question="{{currentQuestion}}" showAnswer="{{showAnswer}}" selected="{{selectedAnswer}}" bind:select="onSelect" />
+  </view>
+  <view class="action-bar" wx:if="{{currentQuestion}}">
+    <button class="btn-action btn-prev" bindtap="prevQuestion" wx:if="{{currentIndex > 0}}">上一题</button>
+    <button class="btn-action btn-check {{!selectedAnswer ? 'disabled' : ''}}" bindtap="checkAnswer" wx:if="{{!showAnswer}}">提交答案</button>
+    <button class="btn-action btn-next" bindtap="nextQuestion" wx:if="{{showAnswer}}">{{currentIndex < questions.length - 1 ? '下一题' : '完成练习'}}</button>
+  </view>
+  <view class="empty-state" wx:if="{{questions.length === 0}}">
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">请先上传资料生成题库</view>
+  </view>
+</view>

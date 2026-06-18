@@ -1,0 +1,38 @@
+﻿<view class="q-card">
+  <view class="q-header">
+    <view class="q-index">第{{index}}题</view>
+    <view class="q-type tag-{{question.type}}">
+      {{question.type === 'single' ? '单选' : question.type === 'multi' ? '多选' : '判断'}}
+    </view>
+  </view>
+  <view class="q-stem">{{question.stem}}</view>
+  <view class="q-options" wx:if="{{question.type !== 'judge'}}">
+    <view
+      wx:for="{{question.options}}"
+      wx:key="key"
+      class="option {{isSelected(item.key) ? 'selected' : ''}} {{showAnswer && isCorrect(item.key) ? 'correct' : ''}} {{showAnswer && isSelected(item.key) && !isCorrect(item.key) ? 'wrong' : ''}}"
+      bindtap="handleSelect"
+      data-key="{{item.key}}"
+    >
+      <view class="option-key">{{item.key}}</view>
+      <view class="option-text">{{item.text}}</view>
+      <view class="option-icon" wx:if="{{showAnswer}}">
+        {{isCorrect(item.key) ? '✓' : isSelected(item.key) ? '✗' : ''}}
+      </view>
+    </view>
+  </view>
+  <view class="q-judge" wx:if="{{question.type === 'judge'}}">
+    <view class="judge-btn {{selected === true ? 'selected' : ''}} {{showAnswer && question.answer === true ? 'correct' : ''}}" bindtap="handleSelect" data-key="{{true}}">
+      <view class="judge-icon">✓</view>
+      <text>正确</text>
+    </view>
+    <view class="judge-btn {{selected === false ? 'selected' : ''}} {{showAnswer && question.answer === false ? 'correct' : ''}}" bindtap="handleSelect" data-key="{{false}}">
+      <view class="judge-icon judge-false">✗</view>
+      <text>错误</text>
+    </view>
+  </view>
+  <view class="q-explanation" wx:if="{{showAnswer}}">
+    <view class="exp-title">📖 解析</view>
+    <view class="exp-text">{{question.explanation || '暂无详细解析'}}</view>
+  </view>
+</view>

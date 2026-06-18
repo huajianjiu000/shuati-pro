@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刷题Pro - 生成HTML题库</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  background: #f5f6f8; color: #333; font-size: 15px; line-height: 1.6;
+  min-height: 100vh;
+}
+.header {
+  background: linear-gradient(135deg, #1a73e8 0%, #4a90d9 100%);
+  color: #fff; padding: 40px 24px 32px; text-align: center;
+}
+.header h1 { font-size: 32px; font-weight: 700; margin-bottom: 6px; }
+.header p { font-size: 15px; opacity: 0.85; }
+.main { max-width: 640px; margin: -16px auto 0; padding: 0 16px; }
+
+/* Upload card */
+.upload-card {
+  background: #fff; border-radius: 16px; padding: 28px; margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.upload-card h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+.upload-card .sub { font-size: 13px; color: #888; margin-bottom: 20px; }
+
+.file-zone {
+  border: 2px dashed #d0d5dd; border-radius: 12px; padding: 32px 20px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+  background: #fafbfc; margin-bottom: 16px;
+}
+.file-zone:hover, .file-zone.dragover { border-color: #1a73e8; background: #f5f8ff; }
+.file-zone .icon { font-size: 40px; margin-bottom: 10px; }
+.file-zone .text { font-size: 14px; color: #666; }
+.file-zone .hint { font-size: 12px; color: #aaa; margin-top: 4px; }
+.file-zone input { display: none; }
+
+#fileInfo {
+  display: none; align-items: center; gap: 10px; padding: 10px 14px;
+  background: #e8f5e9; border-radius: 8px; margin-bottom: 16px; font-size: 13px;
+}
+
+.btn {
+  width: 100%; padding: 14px 0; border-radius: 12px; font-size: 16px;
+  font-weight: 600; border: none; cursor: pointer; transition: opacity 0.15s;
+}
+.btn:active { opacity: 0.85; }
+.btn-primary { background: #1a73e8; color: #fff; }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+
+/* Progress */
+#progress { display: none; margin-top: 16px; }
+.progress-bar { height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: #1a73e8; border-radius: 3px; width: 0; transition: width 0.3s; }
+#progressText { text-align: center; font-size: 13px; color: #666; margin-top: 8px; }
+
+/* Quiz list */
+.section-title { font-size: 17px; font-weight: 600; margin: 24px 0 12px; }
+.quiz-item {
+  background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04); cursor: pointer; transition: transform 0.15s;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.quiz-item:hover { transform: translateY(-1px); }
+.quiz-info { flex: 1; min-width: 0; }
+.quiz-name { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quiz-meta { font-size: 12px; color: #999; margin-top: 4px; }
+.quiz-arrow { font-size: 20px; color: #ccc; margin-left: 12px; }
+.empty { text-align: center; padding: 40px 20px; color: #999; font-size: 14px; }
+
+/* Toast */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  background: #333; color: #fff; padding: 12px 24px; border-radius: 10px;
+  font-size: 14px; z-index: 1000; opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+.toast.error { background: #f44336; }
+.toast.success { background: #4caf50; }
+
+/* Footer */
+.footer { text-align: center; padding: 24px; font-size: 12px; color: #bbb; margin-top: 12px; }
+.footer a { color: #1a73e8; text-decoration: none; }
+
+@media (max-width: 480px) {
+  .header { padding: 28px 16px 24px; }
+  .header h1 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 刷题Pro</h1>
+  <p>上传资料，AI 自动生成 HTML 刷题题库</p>
+</div>
+
+<div class="main" id="app">
+  <!-- Upload Section -->
+  <div class="upload-card">
+    <h2>📄 上传资料生成题库</h2>
+    <p class="sub">支持 Word / PDF / TXT / 图片，AI 自动拆解知识点生成题目</p>
+
+    <div class="file-zone" id="dropZone">
+      <div class="icon">📁</div>
+      <div class="text">点击选择文件或拖拽到此处</div>
+      <div class="hint">支持 .txt .docx .pdf .png .jpg，不超过 10MB</div>
+      <input type="file" id="fileInput" accept=".txt,.docx,.pdf,.png,.jpg,.jpeg">
+    </div>
+
+    <div id="fileInfo">
+      <span>📎</span>
+      <span id="fileName"></span>
+      <span style="margin-left:auto;color:#999" id="fileSize"></span>
+    </div>
+
+    <button class="btn btn-primary" id="uploadBtn" disabled>生成题库</button>
+
+    <div id="progress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div id="progressText">AI 正在分析文档并生成题目...</div>
+    </div>
+  </div>
+
+  <!-- Quiz List -->
+  <div class="section-title" id="listTitle" style="display:none">📋 已生成的题库</div>
+  <div id="quizList"></div>
+  <div class="empty" id="emptyState">
+    还没有题库，上传一份资料试试吧 ✨
+  </div>
+</div>
+
+<div class="footer">
+  由 <a href="#">刷题Pro</a> 生成 · 单文件离线题库
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// State
+let selectedFile = null;
+
+// DOM refs
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const fileInfo = document.getElementById('fileInfo');
+const fileName = document.getElementById('fileName');
+const fileSize = document.getElementById('fileSize');
+const uploadBtn = document.getElementById('uploadBtn');
+const progress = document.getElementById('progress');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const quizList = document.getElementById('quizList');
+const listTitle = document.getElementById('listTitle');
+const emptyState = document.getElementById('emptyState');
+const toast = document.getElementById('toast');
+
+// Get stored quizzes
+function getQuizzes() {
+  try { return JSON.parse(localStorage.getItem('quizzes') || '[]'); }
+  catch { return []; }
+}
+function saveQuizzes(quizzes) {
+  localStorage.setItem('quizzes', JSON.stringify(quizzes));
+}
+
+// Render quiz list
+function renderQuizList() {
+  const quizzes = getQuizzes();
+  if (quizzes.length === 0) {
+    listTitle.style.display = 'none';
+    quizList.innerHTML = '';
+    emptyState.style.display = 'block';
+    return;
+  }
+  listTitle.style.display = 'block';
+  emptyState.style.display = 'none';
+  quizList.innerHTML = quizzes.map(q =>
+    '<div class="quiz-item" onclick="window.open(\'/quizzes/' + q.id + '.html\', \'_blank\')">' +
+      '<div class="quiz-info">' +
+        '<div class="quiz-name">' + escHtml(q.name) + '</div>' +
+        '<div class="quiz-meta">' + q.questionCount + ' 题 · ' + q.createTime + '</div>' +
+      '</div>' +
+      '<div class="quiz-arrow">›</div>' +
+    '</div>'
+  ).join('');
+}
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Toast
+let toastTimer;
+function showToast(msg, type) {
+  clearTimeout(toastTimer);
+  toast.textContent = msg;
+  toast.className = 'toast ' + (type || '') + ' show';
+  toastTimer = setTimeout(() => { toast.className = 'toast'; }, 3000);
+}
+
+// File selection
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', e => {
+  if (e.target.files.length > 0) handleFile(e.target.files[0]);
+});
+
+// Drag and drop
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+});
+
+function handleFile(file) {
+  const allowed = ['.txt','.docx','.pdf','.png','.jpg','.jpeg'];
+  const ext = '.' + file.name.split('.').pop().toLowerCase();
+  if (!allowed.includes(ext)) {
+    showToast('不支持的文件格式：' + ext, 'error');
+    return;
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    showToast('文件超过 10MB 限制', 'error');
+    return;
+  }
+  selectedFile = file;
+  fileName.textContent = file.name;
+  fileSize.textContent = (file.size / 1024).toFixed(1) + ' KB';
+  fileInfo.style.display = 'flex';
+  uploadBtn.disabled = false;
+}
+
+// Upload
+uploadBtn.addEventListener('click', async () => {
+  if (!selectedFile) return;
+
+  uploadBtn.disabled = true;
+  progress.style.display = 'block';
+  progressText.textContent = 'AI 正在分析文档并生成题目...';
+
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+
+  try {
+    // Simulate progress
+    let p = 0;
+    const progressTimer = setInterval(() => {
+      p = Math.min(p + Math.random() * 8, 85);
+      progressFill.style.width = p + '%';
+    }, 500);
+
+    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+    clearInterval(progressTimer);
+
+    const data = await res.json();
+
+    if (data.success) {
+      progressFill.style.width = '100%';
+      progressText.textContent = '✅ 题库生成成功！';
+
+      // Save to local storage
+      const quizzes = getQuizzes();
+      quizzes.unshift({
+        id: data.data.id,
+        name: data.data.name,
+        questionCount: data.data.questionCount,
+        createTime: data.data.createTime,
+        shareUrl: data.data.shareUrl
+      });
+      if (quizzes.length > 20) quizzes.pop();
+      saveQuizzes(quizzes);
+      renderQuizList();
+
+      showToast('题库生成成功！', 'success');
+
+      // Open quiz in new tab after short delay
+      setTimeout(() => {
+        window.open(data.data.shareUrl, '_blank');
+      }, 800);
+    } else {
+      progressText.textContent = '❌ ' + (data.message || '生成失败');
+      showToast(data.message || '生成失败，请重试', 'error');
+    }
+  } catch (err) {
+    progressText.textContent = '❌ 网络错误，请检查后端服务是否运行';
+    showToast('网络错误', 'error');
+  }
+
+  setTimeout(() => {
+    progress.style.display = 'none';
+    progressFill.style.width = '0';
+    uploadBtn.disabled = false;
+    selectedFile = null;
+    fileInfo.style.display = 'none';
+    fileInput.value = '';
+  }, 2000);
+});
+
+// Init
+renderQuizList();
+</script>
+
+</body>
+</html>

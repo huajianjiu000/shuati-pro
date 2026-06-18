@@ -1,0 +1,7 @@
+﻿node_modules/
+.env
+uploads/
+backend/public/quizzes/
+*.pem
+*.log
+.DS_Store
